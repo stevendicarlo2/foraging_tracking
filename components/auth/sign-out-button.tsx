@@ -8,7 +8,6 @@ export function SignOutButton() {
 
   async function handleClick() {
     await signOut();
-    router.push("/");
     router.refresh();
   }
 

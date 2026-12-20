@@ -1,6 +1,6 @@
 export const site = {
   name: "Foraging Tracker",
-  description: "A home for your foraging trips and finds.",
+  description: "This site is for tracking your personal foraging info.",
   eyebrow: "Field notes",
-  status: "Tracking features are not available yet.",
 };
+

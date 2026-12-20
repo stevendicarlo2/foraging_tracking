@@ -19,16 +19,16 @@ Following [architecture.md](architecture.md), only `lib/auth/` imports Better Au
 | [`lib/auth/server.ts`](../lib/auth/server.ts) | Server instance (`getAuth()`) and the request handler used by [`/api/auth/*`](api.md#apiauth) |
 | [`lib/auth/session.ts`](../lib/auth/session.ts) | `getCurrentUser()`: the signed-in user, or `null` |
 | [`lib/auth/client.ts`](../lib/auth/client.ts) | Browser actions: `signInWithGoogle()` and `signOut()` |
-| [`components/auth/`](../components/auth) | Sign-in and sign-out buttons and the signed-in status |
+| [`components/auth/`](../components/auth) | Sign-in and sign-out buttons |
 | [`scripts/auth-cli.ts`](../scripts/auth-cli.ts) | Entry point for the Better Auth schema CLI |
 
-## Protecting a page
+## Signed-in pages
 
-Pages check for a user and redirect if there isn't one, as in [`app/account/page.tsx`](../app/account/page.tsx):
+The home page is public. The [account page](../app/account/page.tsx) shows the user's details and a sign-out button, or a sign-in button when nobody is signed in. Pages that require a user check for one and show a sign-in prompt or redirect:
 
 ```tsx
 const user = await getCurrentUser();
-if (!user) redirect("/");
+if (!user) redirect("/account");
 ```
 
 Domain data should reference users by `user.id`.
