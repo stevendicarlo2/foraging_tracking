@@ -1,0 +1,38 @@
+:root {
+  color-scheme: light;
+  background: #f4f3e9;
+  color: #243b2b;
+  font-family: system-ui, sans-serif;
+}
+
+body {
+  min-height: 100dvh;
+  margin: 0;
+  display: grid;
+  place-items: center;
+}
+
+main {
+  box-sizing: border-box;
+  width: min(100%, 42rem);
+  padding: 2rem;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(2.75rem, 9vw, 5rem);
+  line-height: 1.05;
+  letter-spacing: -0.05em;
+}
+
+p {
+  max-width: 36ch;
+  line-height: 1.6;
+}
+
+.eyebrow {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
