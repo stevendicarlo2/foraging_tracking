@@ -1,7 +1,12 @@
 :root {
   color-scheme: light;
-  background: #f4f3e9;
-  color: #243b2b;
+  --color-background: #f4f3e9;
+  --color-surface: #fbfaf4;
+  --color-text: #243b2b;
+  --color-border: #243b2b33;
+
+  background: var(--color-background);
+  color: var(--color-text);
   font-family: system-ui, sans-serif;
 }
 
@@ -9,13 +14,14 @@ body {
   min-height: 100dvh;
   margin: 0;
   display: grid;
-  place-items: center;
+  grid-template-rows: auto 1fr;
 }
 
 main {
   box-sizing: border-box;
   width: min(100%, 42rem);
   padding: 2rem;
+  place-self: center;
 }
 
 h1 {
@@ -30,11 +36,8 @@ p {
   line-height: 1.6;
 }
 
-.eyebrow {
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
+a {
+  color: inherit;
 }
 
 button {
@@ -47,6 +50,70 @@ button {
   cursor: pointer;
 }
 
-a {
-  color: inherit;
+.eyebrow {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.icon-button {
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border-color: var(--color-border);
+  font-size: 1.1rem;
+  line-height: 1;
+}
+
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 1.25rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.site-header__title {
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.site-header__actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.site-menu {
+  position: relative;
+}
+
+.site-menu__list {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 0.4rem);
+  z-index: 10;
+  min-width: 10rem;
+  margin: 0;
+  padding: 0.35rem;
+  list-style: none;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 0.5rem;
+  box-shadow: 0 0.5rem 1.5rem #0000001f;
+}
+
+.site-menu__list a {
+  display: block;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.35rem;
+  text-decoration: none;
+}
+
+.site-menu__list a:hover,
+.site-menu__list a[aria-current="page"] {
+  background: var(--color-border);
 }

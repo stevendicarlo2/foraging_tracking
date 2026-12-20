@@ -7,11 +7,11 @@ The app is split into layers so rendering code never contains business logic and
 | Path | Layer | Responsibility |
 |---|---|---|
 | `app/` | Presentation and transport | Next.js pages, layouts, styles, and route handlers |
-| `components/` | Presentation | Reusable React components, grouped by feature (for example `components/auth/`) |
+| `components/` | Presentation | Reusable React components, grouped by feature (for example `components/auth/`, `components/layout/`) |
 | `lib/<domain>/` | Business logic | Domain operations, such as [`lib/health/`](../lib/health) |
 | `lib/auth/` | Business logic | Sign-in and sessions; the only code that uses Better Auth ([auth.md](auth.md)) |
 | `lib/db/` | Infrastructure | Database client creation ([Turso](configuration.md)) |
-| `lib/site.ts` | Content | Site name and copy shared by pages and metadata |
+| `lib/site.ts` | Content | Site name, copy, and menu links shared by pages and metadata |
 | `scripts/` | Tooling | Command-line entry points, such as the auth schema CLI config |
 
 ## Dependency rules

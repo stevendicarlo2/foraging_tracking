@@ -6,6 +6,7 @@
 | [development.md](development.md) | Local setup, scripts, and validation |
 | [configuration.md](configuration.md) | Environment variables |
 | [api.md](api.md) | HTTP endpoints |
+| [ui.md](ui.md) | Site header and menu |
 | [auth.md](auth.md) | Google sign-in with Better Auth |
 | [analytics.md](analytics.md) | Vercel Web Analytics |
 | [deployment.md](deployment.md) | Vercel hosting and production setup |

@@ -4,3 +4,7 @@ export const site = {
   eyebrow: "Field notes",
 };
 
+export const navigation = [
+  { href: "/", label: "Home" },
+  { href: "/account", label: "Account" },
+];
