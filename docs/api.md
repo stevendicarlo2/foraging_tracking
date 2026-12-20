@@ -12,3 +12,7 @@ Runs a read-only `SELECT 1` against Turso. Logic lives in [`lib/health/database.
 | `503` | `{ "database": "unavailable" }` | Database is unreachable or [not configured](configuration.md) |
 
 Each check records the `turso.health_check` and `turso.health_check.duration_ms` Vercel custom metrics, tagged with `outcome`.
+
+## `/api/auth/*`
+
+Better Auth's endpoints, including the Google sign-in redirect and callback, session lookup, and sign-out. Requests are passed to `handleAuthRequest` in [`lib/auth/server.ts`](../lib/auth/server.ts); see [auth.md](auth.md). `GET /api/auth/ok` returns `{ "ok": true }` when the handler is running.

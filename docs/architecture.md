@@ -7,18 +7,21 @@ The app is split into layers so rendering code never contains business logic and
 | Path | Layer | Responsibility |
 |---|---|---|
 | `app/` | Presentation and transport | Next.js pages, layouts, styles, and route handlers |
-| `components/` | Presentation | Reusable React components (add when a UI piece is shared or grows large) |
+| `components/` | Presentation | Reusable React components, grouped by feature (for example `components/auth/`) |
 | `lib/<domain>/` | Business logic | Domain operations, such as [`lib/health/`](../lib/health) |
+| `lib/auth/` | Business logic | Sign-in and sessions; the only code that uses Better Auth ([auth.md](auth.md)) |
 | `lib/db/` | Infrastructure | Database client creation ([Turso](configuration.md)) |
 | `lib/site.ts` | Content | Site name and copy shared by pages and metadata |
+| `scripts/` | Tooling | Command-line entry points, such as the auth schema CLI config |
 
 ## Dependency rules
 
 - `app/` and `components/` may import from `lib/`; `lib/` must never import from `app/` or `components/`.
 - Pages and components only render data. Fetching, validation, and calculations belong in `lib/`.
 - Route handlers are thin adapters: parse the request, call a `lib/` function, and map its result to an HTTP response. HTTP status codes and response shapes stay in the handler.
-- Only `lib/db/` creates database clients. Domain modules call it rather than using `@libsql/client` directly.
-- Modules that touch secrets or the database import `server-only` so they cannot be bundled into client code.
+- Only `lib/db/` creates database clients for the app. Domain modules call it rather than using `@libsql/client` directly.
+- Only `lib/auth/` imports the auth library. Everything else uses `getCurrentUser()`, `signInWithGoogle()`, and `signOut()`.
+- Modules that touch secrets or the database import `server-only` so they cannot be bundled into client code. The exception is `lib/auth/config.ts`, which the auth CLI must load; import it only through `lib/auth/server.ts`.
 - Import across directories with the `@/` alias (for example `@/lib/db/client`), not long relative paths.
 
 ## Adding a feature

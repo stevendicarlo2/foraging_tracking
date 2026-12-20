@@ -7,7 +7,7 @@ A Next.js App Router site for tracking foraging trips and finds, written in Type
 
 ```sh
 npm ci
-cp .env.example .env.local   # then set TURSO_AUTH_TOKEN
+cp .env.example .env.local   # then fill in values per docs/configuration.md
 npm run dev
 ```
 

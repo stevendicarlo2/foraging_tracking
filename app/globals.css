@@ -36,3 +36,24 @@ p {
   letter-spacing: 0.15em;
   text-transform: uppercase;
 }
+
+button {
+  font: inherit;
+  padding: 0.6rem 1.1rem;
+  border: 1px solid currentColor;
+  border-radius: 0.5rem;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+}
+
+.auth-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+}

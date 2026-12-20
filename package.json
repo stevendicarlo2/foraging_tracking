@@ -3,15 +3,18 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
+    "dev": "next dev -p 3001",
     "build": "next build",
-    "start": "next start",
-    "typecheck": "tsc --noEmit"
+    "start": "next start -p 3001",
+    "typecheck": "tsc --noEmit",
+    "auth:migrate": "auth migrate --config scripts/auth-cli.ts"
   },
   "dependencies": {
     "@libsql/client": "^0.18.0",
+    "@libsql/kysely-libsql": "^0.4.1",
     "@vercel/analytics": "^2.0.1",
     "@vercel/functions": "^4.0.5",
+    "better-auth": "^1.7.31",
     "next": "16.5.3",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
@@ -21,6 +24,12 @@
     "@types/node": "^24.0.0",
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
+    "auth": "^1.7.31",
     "typescript": "^5.9.0"
+  },
+  "overrides": {
+    "@libsql/kysely-libsql": {
+      "@libsql/client": "$@libsql/client"
+    }
   }
 }
