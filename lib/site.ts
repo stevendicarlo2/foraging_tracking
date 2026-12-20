@@ -6,5 +6,6 @@ export const site = {
 
 export const navigation = [
   { href: "/", label: "Home" },
+  { href: "/items", label: "My finds" },
   { href: "/account", label: "Account" },
 ];

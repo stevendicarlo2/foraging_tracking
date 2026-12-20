@@ -16,7 +16,7 @@ App tables are defined by SQL files in [`db/migrations/`](../db/migrations), nam
 | Table | Contents |
 |---|---|
 | `user`, `session`, `account`, `verification` | Managed by Better Auth ([auth.md](auth.md#database-tables)) |
-| `foraged_item` | One row per find: owner (`user_id`), name, genus, notes, and timestamps in epoch milliseconds |
+| `foraged_item` | One row per [find](finds.md): owner (`user_id`), name, genus, notes, and timestamps in epoch milliseconds |
 | `foraged_item_species` | Ordered species names for an item |
 | `foraged_item_month` | Months (1–12) when an item can be foraged |
 | `_migrations` | Applied migration filenames |

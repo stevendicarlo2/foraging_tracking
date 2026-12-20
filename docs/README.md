@@ -7,6 +7,7 @@
 | [database.md](database.md) | Tables and migrations |
 | [configuration.md](configuration.md) | Environment variables |
 | [api.md](api.md) | HTTP endpoints |
+| [finds.md](finds.md) | Recording and listing foraged items |
 | [ui.md](ui.md) | Site header, menu, and light/dark mode |
 | [auth.md](auth.md) | Google sign-in with Better Auth |
 | [analytics.md](analytics.md) | Vercel Web Analytics |

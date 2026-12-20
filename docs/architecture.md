@@ -8,7 +8,7 @@ The app is split into layers so rendering code never contains business logic and
 |---|---|---|
 | `app/` | Presentation and transport | Next.js pages, layouts, styles, and route handlers |
 | `components/` | Presentation | Reusable React components, grouped by feature (for example `components/auth/`, `components/layout/`) |
-| `lib/<domain>/` | Business logic | Domain operations, such as [`lib/health/`](../lib/health) |
+| `lib/<domain>/` | Business logic | Domain operations, such as [`lib/health/`](../lib/health) and [`lib/foraging/`](../lib/foraging) ([finds.md](finds.md)) |
 | `lib/auth/` | Business logic | Sign-in and sessions; the only code that uses Better Auth ([auth.md](auth.md)) |
 | `lib/theme/` | Business logic | Theme preference parsing and storage ([ui.md](ui.md#light-and-dark-mode)) |
 | `lib/db/` | Infrastructure | Database client creation ([Turso](configuration.md)) |
@@ -20,7 +20,7 @@ The app is split into layers so rendering code never contains business logic and
 
 - `app/` and `components/` may import from `lib/`; `lib/` must never import from `app/` or `components/`.
 - Pages and components only render data. Fetching, validation, and calculations belong in `lib/`.
-- Route handlers are thin adapters: parse the request, call a `lib/` function, and map its result to an HTTP response. HTTP status codes and response shapes stay in the handler.
+- Route handlers and server actions are thin adapters: parse the request, call a `lib/` function, and map its result to a response. HTTP status codes, response shapes, and redirects stay in the adapter.
 - Only `lib/db/` creates database clients for the app. Domain modules call it rather than using `@libsql/client` directly.
 - Only `lib/auth/` imports the auth library. Everything else uses `getCurrentUser()`, `signInWithGoogle()`, and `signOut()`.
 - Modules that touch secrets or the database import `server-only` so they cannot be bundled into client code. The exception is `lib/auth/config.ts`, which the auth CLI must load; import it only through `lib/auth/server.ts`.
