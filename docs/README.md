@@ -4,6 +4,7 @@
 |---|---|
 | [architecture.md](architecture.md) | Directory layout, layers, and dependency rules |
 | [development.md](development.md) | Local setup, scripts, and validation |
+| [database.md](database.md) | Tables and migrations |
 | [configuration.md](configuration.md) | Environment variables |
 | [api.md](api.md) | HTTP endpoints |
 | [ui.md](ui.md) | Site header, menu, and light/dark mode |

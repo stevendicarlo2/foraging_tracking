@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start -p 3001",
     "typecheck": "tsc --noEmit",
-    "auth:migrate": "auth migrate --config scripts/auth-cli.ts"
+    "auth:migrate": "auth migrate --config scripts/auth-cli.ts",
+    "db:migrate": "node --env-file=.env.local scripts/db-migrate.mts"
   },
   "dependencies": {
     "@libsql/client": "^0.18.0",

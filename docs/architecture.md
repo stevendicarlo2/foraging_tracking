@@ -12,8 +12,9 @@ The app is split into layers so rendering code never contains business logic and
 | `lib/auth/` | Business logic | Sign-in and sessions; the only code that uses Better Auth ([auth.md](auth.md)) |
 | `lib/theme/` | Business logic | Theme preference parsing and storage ([ui.md](ui.md#light-and-dark-mode)) |
 | `lib/db/` | Infrastructure | Database client creation ([Turso](configuration.md)) |
+| `db/migrations/` | Infrastructure | SQL migrations for app tables ([database.md](database.md)) |
 | `lib/site.ts` | Content | Site name, copy, and menu links shared by pages and metadata |
-| `scripts/` | Tooling | Command-line entry points, such as the auth schema CLI config |
+| `scripts/` | Tooling | Command-line entry points, such as the migration runner and auth schema CLI config |
 
 ## Dependency rules
 

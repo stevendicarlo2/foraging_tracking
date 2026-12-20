@@ -16,6 +16,7 @@ Use [`GET /api/health`](api.md#get-apihealth) to confirm the database connection
 | `npm run build` | Create a production build |
 | `npm run start` | Serve the production build |
 | `npm run typecheck` | Type-check without emitting files |
+| `npm run db:migrate` | Apply pending app migrations ([database.md](database.md#migrations)) |
 | `npm run auth:migrate` | Create or update the auth tables in Turso ([auth.md](auth.md#database-tables)) |
 
 ## Validation
