@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
+import { site } from "@/lib/site";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Foraging Tracker",
-  description: "A home for your foraging trips and finds.",
+  title: site.name,
+  description: site.description,
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

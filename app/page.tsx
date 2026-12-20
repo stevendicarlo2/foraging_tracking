@@ -1,9 +1,13 @@
+import { site } from "@/lib/site";
+
 export default function Home() {
   return (
     <main>
-      <p className="eyebrow">Field notes</p>
-      <h1>Foraging Tracker</h1>
-      <p>A home for your foraging trips and finds. Tracking features are not available yet.</p>
+      <p className="eyebrow">{site.eyebrow}</p>
+      <h1>{site.name}</h1>
+      <p>
+        {site.description} {site.status}
+      </p>
     </main>
   );
 }

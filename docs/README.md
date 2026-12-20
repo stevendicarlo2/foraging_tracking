@@ -1,0 +1,10 @@
+# Documentation
+
+| Doc | Covers |
+|---|---|
+| [architecture.md](architecture.md) | Directory layout, layers, and dependency rules |
+| [development.md](development.md) | Local setup, scripts, and validation |
+| [configuration.md](configuration.md) | Environment variables |
+| [api.md](api.md) | HTTP endpoints |
+| [deployment.md](deployment.md) | Vercel hosting and production setup |
+| [documentation.md](documentation.md) | How docs are organized and maintained |
