@@ -1,13 +1,21 @@
 :root {
-  color-scheme: light;
-  --color-background: #f4f3e9;
-  --color-surface: #fbfaf4;
-  --color-text: #243b2b;
-  --color-border: #243b2b33;
+  color-scheme: light dark;
+  --color-background: light-dark(#f4f3e9, #151c17);
+  --color-surface: light-dark(#fbfaf4, #1f2921);
+  --color-text: light-dark(#243b2b, #dfe8dc);
+  --color-border: light-dark(#243b2b33, #dfe8dc33);
 
   background: var(--color-background);
   color: var(--color-text);
   font-family: system-ui, sans-serif;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
 }
 
 body {
@@ -85,6 +93,28 @@ button {
 .site-header__actions {
   display: flex;
   gap: 0.5rem;
+}
+
+.theme-toggle__to-light {
+  display: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .theme-toggle__to-dark {
+    display: none;
+  }
+
+  :root:not([data-theme="light"]) .theme-toggle__to-light {
+    display: inline;
+  }
+}
+
+:root[data-theme="dark"] .theme-toggle__to-dark {
+  display: none;
+}
+
+:root[data-theme="dark"] .theme-toggle__to-light {
+  display: inline;
 }
 
 .site-menu {

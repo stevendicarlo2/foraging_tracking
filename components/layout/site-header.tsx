@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { site } from "@/lib/site";
 import { SiteMenu } from "./site-menu";
+import { ThemeToggle } from "./theme-toggle";
 
 export function SiteHeader() {
   return (
@@ -9,6 +10,7 @@ export function SiteHeader() {
         {site.name}
       </Link>
       <div className="site-header__actions">
+        <ThemeToggle />
         <SiteMenu />
       </div>
     </header>
