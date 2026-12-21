@@ -2,6 +2,7 @@
 
 | Doc | Covers |
 |---|---|
+| [contributing.md](contributing.md) | First contribution on macOS or Windows, with optional free AI help |
 | [architecture.md](architecture.md) | Directory layout, layers, and dependency rules |
 | [development.md](development.md) | Local setup, scripts, and validation |
 | [database.md](database.md) | Tables and migrations |
